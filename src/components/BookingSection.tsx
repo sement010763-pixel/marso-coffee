@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { MapPin, Clock, Phone, Send, MessageCircle, Check, Loader2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { createBooking } from '../lib/supabase';
 import { Reveal, SectionHeader } from './Reveal';
 
 const zones = [
@@ -42,7 +42,7 @@ export function BookingSection() {
     e.preventDefault();
     if (status === 'sending') return;
     setStatus('sending');
-    const { error } = await supabase.from('bookings').insert({
+    const { error } = await createBooking({
       name: form.name.trim(),
       phone: form.phone.trim(),
       date: form.date,
