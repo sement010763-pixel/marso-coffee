@@ -84,3 +84,30 @@
 .animate-float-slow {
   animation: float-slow 5s ease-in-out infinite;
 }
+
+/*
+ * Hide third-party hosting badges/overlays that get injected into the page
+ * (e.g. the Netlify deploy-preview drawer, "Made with Bolt" badges).
+ * The app's own UI lives inside #root and is never matched here.
+ */
+#netlify-drawer,
+#netlify-drawer-iframe,
+iframe[id^='netlify'],
+iframe[src*='netlify.com'],
+iframe[src*='netlify.app/.netlify'],
+iframe[title*='Netlify' i],
+[id*='netlify-badge' i],
+[class*='netlify-badge' i],
+a[href*='netlify.com'][style*='fixed'],
+#bolt-badge,
+[id*='bolt-badge' i],
+[class*='bolt-badge' i],
+a[href*='bolt.new'],
+body > iframe:not([src]):not([id]) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
